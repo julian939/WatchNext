@@ -22,7 +22,7 @@ KI-gestütztes Film- und Serienempfehlungssystem mit AWS.
 
 ### 1. Repository klonen
 ```bash
-git clone https://github.com/DEIN_USERNAME/watchnext.git
+git clone https://github.com/julian939/watchnext.git
 cd watchnext
 ```
 
