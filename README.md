@@ -2,6 +2,10 @@
 
 KI-gestütztes Film- und Serienempfehlungssystem mit AWS.
 
+## Frontend
+
+http://watchnext-frontend-1a98a8b9.s3-website.eu-central-1.amazonaws.com/
+
 ## Architektur
 
 - **Frontend:** React (S3 Website Hosting)
