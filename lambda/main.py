@@ -32,6 +32,8 @@ def handler(event, context):
             return add_history(event, headers)
         elif path == '/history' and method == 'GET':
             return get_history(event, headers)
+        elif path == '/history' and method == 'DELETE':
+            return delete_history(event, headers)
         elif path == '/recommend' and method == 'POST':
             return get_recommendations(event, headers)
         else:
@@ -65,6 +67,15 @@ def get_history(event, headers):
     )
     
     return {'statusCode': 200, 'headers': headers, 'body': json.dumps({'items': response.get('Items', [])}, default=decimal_to_int)}
+
+
+def delete_history(event, headers):
+    params = event.get('queryStringParameters') or {}
+    user_id = params.get('userId', 'default')
+    item_id = params.get('itemId')
+    
+    table.delete_item(Key={'userId': user_id, 'itemId': item_id})
+    return {'statusCode': 200, 'headers': headers, 'body': json.dumps({'message': 'Deleted'})}
 
 
 def get_recommendations(event, headers):
